@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Outlook</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px 'Segoe UI',Arial,sans-serif;color:#252525;background:#f5f7fa}.fiction{background:#fff1c7;color:#604700;text-align:center;padding:8px;font-size:13px;font-weight:600}.top{background:#0f6cbd;color:white;padding:14px 22px;display:flex;gap:30px;align-items:center}.brand{font-size:22px;font-weight:600}.search{background:#e6f1fb;color:#465a6b;border-radius:5px;padding:10px 16px;flex:1;max-width:520px}.layout{display:grid;grid-template-columns:210px 310px minmax(0,1fr);min-height:calc(100vh - 86px)}.nav{background:#f1f4f8;border-right:1px solid #ddd;padding:20px 10px}.nav div{padding:12px;border-radius:5px}.selected{background:#dbeafe;color:#0756a4;font-weight:600}.inbox{background:#fff;border-right:1px solid #ddd;padding:20px 10px}.inbox h2{font-size:19px;margin:0 8px 22px}.item{width:100%;text-align:left;border:0;border-left:4px solid #0f6cbd;background:#eaf3ff;padding:15px;cursor:pointer;font:inherit;color:inherit}.item strong,.item small{display:block;margin-top:7px}.item small{color:#65717b}.reading{padding:26px;overflow:auto}.card{background:#fff;max-width:950px;margin:auto;border-radius:8px;box-shadow:0 1px 6px #0002;padding:30px}.subject{font-size:24px;font-weight:600;margin-bottom:26px}.sender{display:flex;align-items:center;gap:13px;padding-bottom:20px;border-bottom:1px solid #ddd}.avatar{background:#dcecff;color:#064e89;border-radius:50%;padding:13px;font-weight:700}.muted{color:#667;font-size:13px;margin-top:5px}.body{line-height:1.7;padding-top:24px;font-size:16px}.attachment{border:1px solid #d7d7d7;border-radius:7px;padding:13px;display:flex;align-items:center;gap:13px;max-width:420px;margin-top:25px}.attachment div{flex:1}button.action{border:0;background:#0f6cbd;color:#fff;padding:10px 15px;border-radius:5px;cursor:pointer;font-weight:600}.action:hover{background:#084d88}.video-panel{display:none;margin-top:18px;background:#171717;color:white;padding:15px;border-radius:7px}.video-panel.show{display:block}video{display:block;width:100%;max-height:500px;background:#000}.hint{font-size:13px;color:#777}.video-panel .hint{color:#ddd}.error{display:none;color:#b42318;margin-top:10px}.error.show{display:block}#reader[hidden]{display:none}#welcome{text-align:center;color:#777;padding:90px 10px}@media(max-width:900px){.layout{grid-template-columns:170px minmax(0,1fr)}.nav{display:none}.reading{padding:12px}.card{padding:20px}}@media(max-width:550px){.layout{display:block}.inbox{padding:12px}.reading{padding:10px}.top{gap:10px}.brand{font-size:16px}.search{font-size:12px}}
+</style></head><body>
+<header class="top"><div class="brand">▣ Outlook</div><div class="search">⌕ Rechercher dans les courriers</div></header>
+<main class="layout"><aside class="nav"><div>✉ Courrier</div><div class="selected">📥 Boîte de réception　1</div><div>⭐ Favoris</div><div>✎ Brouillons</div><div>➤ Éléments envoyés</div></aside>
+<section class="inbox"><h2>Boîte de réception</h2><button id="open" class="item" type="button"><b>FDA</b><small>À l'instant</small><strong>URGENT - Soumission Wave 1</strong><small>Vous avez 3 mois pour finaliser...</small></button></section>
+<section class="reading"><div id="welcome">Sélectionnez un message pour le lire.</div><article id="reader" class="card" hidden><div class="subject">URGENT - Soumission Wave 1</div><div class="sender"><div class="avatar">FDA</div><div><b>FDA</b> <span class="muted"></span><div class="muted">À : Équipe Assurance Qualité · Aujourd'hui</div></div></div>
+<div class="body"><p>Bonjour à toute l'équipe Assurance Qualité,</p><p>Vous avez <b>3 MOIS</b> pour finaliser la soumission de la Wave 1.</p><p>Si ce délai n'est pas respecté, regardez la vidéo ci-jointe pour découvrir ce qui vous attend...</p><p>Cordialement,<br><b>L'agent de la FDA</b></p></div>
+<div class="attachment"><span style="font-size:27px">🎬</span><div><b>Message_FDA.mp4</b><div class="hint">Pièce jointe vidéo</div></div><button id="play" class="action" type="button">▶ Ouvrir</button></div>
+<div id="panel" class="video-panel"><video id="video" controls playsinline preload="metadata"></video><p id="error" class="error">Impossible de charger la vidéo. Vérifiez la valeur de LIEN_VIDEO dans le code et l'accès au fichier.</p></div></article></section></main>
+<script>
+// =============================================================
+// PERSONNALISATION : COLLEZ ICI LE LIEN DIRECT VERS VOTRE VIDÉO
+// Exemples :
+// const LIEN_VIDEO = "https://exemple.fr/ma-video.mp4";
+// const LIEN_VIDEO = "video/Message_FDA.mp4"; // fichier local relatif
+// Le lien doit pointer vers un fichier vidéo lisible par le navigateur.
+// Un lien de partage OneDrive/SharePoint vers une page d'aperçu
+// ne fonctionnera pas forcément dans le lecteur HTML.
+// =============================================================
+const LIEN_VIDEO = "https://danaher-my.sharepoint.com/personal/hclausdesbonnet_beckman_com/Documents/Asterix%20message%20thomas.mp4";
+
+const openButton = document.getElementById('open');
+const playButton = document.getElementById('play');
+const reader = document.getElementById('reader');
+const welcome = document.getElementById('welcome');
+const panel = document.getElementById('panel');
+const video = document.getElementById('video');
+const error = document.getElementById('error');
+openButton.addEventListener('click', () => {reader.hidden = false; welcome.hidden = true;});
+playButton.addEventListener('click', () => {
+  panel.classList.add('show'); error.classList.remove('show');
+  if (video.getAttribute('src') !== LIEN_VIDEO) {video.src = LIEN_VIDEO; video.load();}
+  video.play().catch(() => { /* L'utilisateur peut cliquer sur Lecture. */ });
+});
+video.addEventListener('error', () => error.classList.add('show'));
+</script></body></html>
